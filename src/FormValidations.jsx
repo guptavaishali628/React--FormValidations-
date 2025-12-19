@@ -8,6 +8,8 @@ const FormValidations = () => {
       mynum:""
     })
 
+    let [error, seterrror]=useState()
+
     // function for handleChange
     let handleChange=(e)=>{
       //spread operator:
@@ -24,23 +26,24 @@ const FormValidations = () => {
         
         //---------------for name-------------------
         if(form.myname.trim()==""){
-            alert("Name cannot be empty")
+            seterrror("Name cannot be empty")
             return
         }
         
         //-----------------for email---------------
         if(form.myemail.trim()=="" || !(form.myemail.trim().includes('@gmail.com'))){
-            alert("Invalid email")
+            seterrror("Invalid email")
             return
         }
 
         //---------------------for number------------
         if(form.mynum.trim()=="" || isNaN(form.mynum.trim())){
-            alert("Invalid Number")
+            seterrror("Invalid Number")
         }
         
         else{
-            alert("Form submitted Successfully")
+            // alert("Form submitted Successfully")
+             alert("Form submitted Successfully")
         }
         
 
@@ -51,7 +54,7 @@ const FormValidations = () => {
       <h1>Form Handling</h1>
 
       <form onSubmit={handleSubmit}>
-        <p></p>
+        <p>{error}</p>
         Enter Name : <input type='text' name="myname" value={form.myname} onChange={handleChange}></input><br></br><br></br>
         Enter Email : <input type='text' name="myemail" value={form.myemail} onChange={handleChange}></input><br></br><br></br>
         Enter Number : <input type='text' name="mynum" value={form.mynum} onChange={handleChange}></input><br></br><br></br>
