@@ -39,11 +39,16 @@ const FormValidations = () => {
         //---------------------for number------------
         if(form.mynum.trim()=="" || isNaN(form.mynum.trim())){
             seterrror("Invalid Number")
+            return 
         }
         
         else{
             // alert("Form submitted Successfully")
+ //--------------------------------local storage-------------------------------------------------           
              alert("Form submitted Successfully")
+             //1--> localStorage.setItem(key,value)
+             localStorage.setItem('Name',form.myname)
+            //  localStorage.setItem('Name',JSON.stringify(form))
         }
         
 
